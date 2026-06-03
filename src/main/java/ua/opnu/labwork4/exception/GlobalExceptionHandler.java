@@ -66,14 +66,14 @@ public class GlobalExceptionHandler {
     private ResponseEntity<ApiErrorResponse> buildResponse(
             HttpStatus status, String message, String path, Map<String, String> errors) {
 
-        ApiErrorResponse response = new ApiErrorResponse(
-                LocalDateTime.now(),
-                status.value(),
-                status.getReasonPhrase(),
-                message,
-                path,
-                errors
-        );
+        ApiErrorResponse response = ApiErrorResponse.builder()
+                .timestamp(LocalDateTime.now())
+                .status(status.value())
+                .error(status.getReasonPhrase())
+                .message(message)
+                .path(path)
+                .errors(errors)
+                .build();
         return ResponseEntity.status(status).body(response);
     }
 }
